@@ -16,6 +16,7 @@
     "build": "tsc && chmod +x dist/index.js",
     "dev": "tsc --watch",
     "start": "node dist/index.js",
+    "web": "python3 -m http.server 8199 --bind 127.0.0.1 --directory public",
     "test": "npm run build && node --test dist/tests/*.test.js",
     "typecheck": "tsc --noEmit"
   },

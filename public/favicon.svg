@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="meta-ads-mcp logo">
+  <rect width="64" height="64" rx="14" fill="#080B10"/>
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="#2F81F7" stroke-width="2"/>
+  <path d="M14 42L23 22L32 35L41 22L50 42" fill="none" stroke="#F0F6FC" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="32" cy="17" r="3.5" fill="#2F81F7"/>
+</svg>

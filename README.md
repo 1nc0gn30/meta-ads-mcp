@@ -1,5 +1,7 @@
 # meta-ads-mcp
 
+**Live Web Workbench & 24-Tool Playground**: https://ads-mcp-workbench.netlify.app
+
 Model Context Protocol (MCP) server for the **Meta Marketing API (v22.0)** — manage Facebook & Instagram ad accounts, ODAX campaigns, ad sets, targeting, creatives, insights, custom audiences, pixels, and automated account performance audits directly from Claude Desktop, Cursor, Windsurf, or Antigravity.
 
 ## Highlights

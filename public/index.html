@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>meta-ads-mcp — Meta Marketing API MCP Server &amp; AI Agent Workbench</title>
+  <meta name="description" content="Open-source Model Context Protocol (MCP) server for Meta Marketing API v22.0. Manage campaigns, ad sets, targeting, creatives, insights, and automated ROAS audits from Claude, Cursor, Windsurf, or Antigravity." />
+  <link rel="canonical" href="https://ads-mcp-workbench.netlify.app/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <!-- OpenGraph & Twitter Cards -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="meta-ads-mcp — Meta Marketing API MCP Server &amp; Workbench" />
+  <meta property="og:description" content="24 production MCP tools for Facebook &amp; Instagram Ads (API v22.0). Interactive browser playground, automated ROAS &amp; fatigue audit, and 1-click AI agent setup." />
+  <meta property="og:url" content="https://ads-mcp-workbench.netlify.app/" />
+  <meta property="og:image" content="https://ads-mcp-workbench.netlify.app/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@1nc0gn30" />
+  <meta name="twitter:creator" content="@1nc0gn30" />
+  <meta name="twitter:title" content="meta-ads-mcp — Meta Marketing API MCP Server &amp; Workbench" />
+  <meta name="twitter:description" content="Control Meta Ads from Claude, Cursor, Windsurf, or Antigravity with 24 typed MCP tools, dry-run spend guardrails, and automated ROAS audits." />
+  <meta name="twitter:image" content="https://ads-mcp-workbench.netlify.app/og-image.png" />
+
+  <!-- Distinctive Typography Pairing -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+
+  <!-- AEO & SEO Schema.org Graph -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "meta-ads-mcp",
+        "url": "https://ads-mcp-workbench.netlify.app/",
+        "codeRepository": "https://github.com/1nc0gn30/meta-ads-mcp",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Cross-platform (Node.js 18+, Web Browser)",
+        "softwareVersion": "1.0.0",
+        "license": "https://opensource.org/licenses/MIT",
+        "description": "Open-source Model Context Protocol (MCP) server and browser workbench for Meta Marketing API v22.0 with 24 tools for campaigns, ad sets, targeting, creatives, insights, and automated ROAS audits.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "creator": {
+          "@type": "Organization",
+          "name": "Neal Frazier Tech",
+          "url": "https://nullai.tech",
+          "founder": {
+            "@type": "Person",
+            "name": "Neal Frazier",
+            "sameAs": "https://github.com/1nc0gn30"
+          }
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does meta-ads-mcp protect against accidental ad spend?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every creation tool (campaigns, ad sets, ads) defaults to status PAUSED, and every write tool supports dry_run=true to preview exact Meta Graph API v22.0 payloads before mutating a live ad account."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is my Meta Access Token sent to any third-party server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. In the browser workbench, optional live tokens stay strictly in browser memory and call graph.facebook.com directly. When running locally via stdio MCP, tokens stay on your machine."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which AI agents and IDEs work with meta-ads-mcp?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "meta-ads-mcp implements the standard Model Context Protocol over stdio and works out-of-the-box with Claude Desktop, Cursor, Windsurf, Claude Code, and Antigravity."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="top-beam" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <img src="/favicon.svg" alt="meta-ads-mcp emblem" class="brand-icon" width="32" height="32" />
+        <span class="brand-title">meta-ads-mcp</span>
+        <span class="badge badge-accent">v1.0.0</span>
+        <span class="badge hide-sm">Graph API v22.0</span>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="theme-toggle" class="btn btn-sm" aria-label="Toggle light or dark theme">Light Mode</button>
+        <a href="https://github.com/1nc0gn30/meta-ads-mcp" target="_blank" rel="noopener noreferrer" class="btn btn-sm">GitHub</a>
+        <a href="https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X" target="_blank" rel="noopener noreferrer" class="btn btn-sm">☕ Buy Us a Coffee</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Strip -->
+    <section class="hero" aria-label="Overview">
+      <div>
+        <p class="eyebrow">OPEN-SOURCE MCP SERVER · 24 TOOLS · ZERO PAYWALLS</p>
+        <h1>Control Meta Ads from any AI agent.</h1>
+        <p class="hero-sub">
+          Inspect ad accounts, launch PAUSED ODAX campaigns with dry-run previews, audit ROAS and creative fatigue, and wire Claude, Cursor, Windsurf, or Antigravity in 60 seconds.
+        </p>
+        <div class="hero-cta-row">
+          <button type="button" class="btn btn-primary" data-jump-tab="connect">Connect AI Agent</button>
+          <button type="button" class="btn" data-jump-tab="playground">Open 24-Tool Playground</button>
+          <button type="button" class="btn" data-jump-tab="audit">Run ROAS Audit</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid" aria-label="Account Telemetry Summary">
+        <div class="kpi-card">
+          <div class="kpi-label">30d Spend</div>
+          <div class="kpi-value" id="kpi-spend">$23,873.13</div>
+          <div class="kpi-meta" id="kpi-spend-meta">3 active campaigns</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Blended ROAS</div>
+          <div class="kpi-value" id="kpi-roas">3.06x</div>
+          <div class="kpi-meta" id="kpi-rev-meta">$73,060.00 purchase value</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Blended CPA</div>
+          <div class="kpi-value" id="kpi-cpa">$42.18</div>
+          <div class="kpi-meta" id="kpi-conv-meta">566 purchases · 1.80% CTR</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">MCP Surface</div>
+          <div class="kpi-value">24 Tools</div>
+          <div class="kpi-meta">2 resources · 2 prompts · MIT</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Connection Bar (Demo Mode vs Live Client-Side Meta Token) -->
+    <section class="conn-bar" aria-label="Connection Mode">
+      <div class="conn-left">
+        <span class="dot" id="conn-dot" aria-hidden="true"></span>
+        <strong id="conn-status-label">Demo Mode Active</strong>
+        <span class="badge" id="conn-account-badge">act_100200300400</span>
+      </div>
+      <div class="conn-inputs">
+        <input type="password" id="live-token-input" class="input" placeholder="Optional: Paste Meta Access Token (stays in browser)" aria-label="Meta Access Token" />
+        <input type="text" id="live-account-input" class="input" placeholder="Ad Account ID (e.g. act_123...)" aria-label="Meta Ad Account ID" />
+        <button type="button" id="connect-live-btn" class="btn btn-sm btn-primary">Connect Live</button>
+        <button type="button" id="reset-demo-btn" class="btn btn-sm">Use Demo</button>
+      </div>
+    </section>
+
+    <!-- Primary Workstation Tabs -->
+    <nav class="tab-nav" role="tablist" aria-label="Workbench Views">
+      <button type="button" class="tab-btn" role="tab" id="tab-overview" aria-selected="true" aria-controls="panel-overview" data-tab="overview">Command Center</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-playground" aria-selected="false" aria-controls="panel-playground" data-tab="playground">24-Tool MCP Playground</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-audit" aria-selected="false" aria-controls="panel-audit" data-tab="audit">ROAS &amp; Fatigue Audit</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-connect" aria-selected="false" aria-controls="panel-connect" data-tab="connect">Connect AI Agent</button>
+    </nav>
+
+    <!-- TAB 1: Command Center -->
+    <section id="panel-overview" class="tab-panel active" role="tabpanel" aria-labelledby="tab-overview">
+      <div class="grid-2" style="margin-bottom: 20px;">
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Spend &amp; ROAS Distribution</h2>
+            <span class="badge mono">last_30d</span>
+          </div>
+          <div id="spend-bars"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Accessible Ad Accounts</h2>
+            <span class="badge mono" id="accounts-count-badge">2 accounts</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Account</th>
+                  <th>Status</th>
+                  <th>Currency</th>
+                  <th>Spent</th>
+                </tr>
+              </thead>
+              <tbody id="accounts-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Campaigns &amp; 30-Day Performance</h2>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <select id="campaign-status-filter" class="select" aria-label="Filter campaigns by status">
+              <option value="ALL">All Statuses</option>
+              <option value="ACTIVE">Active Only</option>
+              <option value="PAUSED">Paused Only</option>
+            </select>
+            <button type="button" id="refresh-data-btn" class="btn btn-sm">Refresh Data</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Campaign</th>
+                <th>Objective</th>
+                <th>Status</th>
+                <th>Daily Budget</th>
+                <th>Spend</th>
+                <th>ROAS</th>
+                <th>CTR</th>
+                <th>Freq</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="campaigns-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: 24-Tool MCP Playground -->
+    <section id="panel-playground" class="tab-panel" role="tabpanel" aria-labelledby="tab-playground">
+      <div class="playground-grid">
+        <div class="panel">
+          <div class="panel-header" style="margin-bottom: 10px;">
+            <h2 class="panel-title">24 MCP Tools</h2>
+            <span class="badge mono" id="tool-count-badge">24</span>
+          </div>
+          <input type="search" id="tool-search" class="input" style="width:100%;" placeholder="Filter tools (e.g. insights, campaign, pixel)..." aria-label="Filter MCP tools" />
+          <div class="tool-list" id="tool-list" role="listbox" aria-label="Available MCP Tools"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title mono" id="selected-tool-name">meta_audit_account_performance</h2>
+              <p id="selected-tool-desc" style="margin:6px 0 0; color:var(--ink-2); font-size:13px;"></p>
+            </div>
+            <span class="badge" id="selected-tool-kind">READ-ONLY</span>
+          </div>
+
+          <form id="tool-form">
+            <div class="field-grid" id="tool-fields"></div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:16px;">
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="submit" class="btn btn-primary" id="run-tool-btn">Execute Tool</button>
+                <button type="button" class="btn" id="copy-output-btn">Copy JSON</button>
+              </div>
+              <span class="badge mono" id="tool-latency">Ready</span>
+            </div>
+          </form>
+
+          <pre class="code-box" id="tool-output" aria-live="polite"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ROAS & Fatigue Audit -->
+    <section id="panel-audit" class="tab-panel" role="tabpanel" aria-labelledby="tab-audit">
+      <div class="panel" style="margin-bottom:20px;">
+        <div class="panel-header">
+          <h2 class="panel-title">Audit Thresholds (Live Recalculation)</h2>
+          <div style="display:flex; gap:8px;" id="audit-badges"></div>
+        </div>
+        <div class="field-grid" style="grid-template-columns: repeat(4, minmax(0, 1fr));">
+          <div class="field">
+            <label for="th-freq">Fatigue Frequency (&gt;=)</label>
+            <input type="number" step="0.1" min="1" id="th-freq" class="input" value="3.5" />
+          </div>
+          <div class="field">
+            <label for="th-ctr">Low CTR % (&lt;)</label>
+            <input type="number" step="0.1" min="0.1" id="th-ctr" class="input" value="0.8" />
+          </div>
+          <div class="field">
+            <label for="th-bleed">Zero-Conv Bleed ($)</label>
+            <input type="number" step="25" min="10" id="th-bleed" class="input" value="150" />
+          </div>
+          <div class="field">
+            <label for="th-roas">Min Scale ROAS (&gt;=)</label>
+            <input type="number" step="0.2" min="1" id="th-roas" class="input" value="3.0" />
+          </div>
+        </div>
+      </div>
+
+      <div class="findings-list" id="audit-findings-grid"></div>
+    </section>
+
+    <!-- TAB 4: Connect Your AI Agent -->
+    <section id="panel-connect" class="tab-panel" role="tabpanel" aria-labelledby="tab-connect">
+      <div class="grid-2">
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">1-Click Agent Config Generator</h2>
+            <span class="badge badge-accent">stdio MCP</span>
+          </div>
+
+          <div class="client-pills" role="group" aria-label="Choose AI Client">
+            <button type="button" class="pill-btn active" data-client="claude-desktop">Claude Desktop</button>
+            <button type="button" class="pill-btn" data-client="cursor">Cursor</button>
+            <button type="button" class="pill-btn" data-client="windsurf">Windsurf</button>
+            <button type="button" class="pill-btn" data-client="claude-code">Claude Code</button>
+            <button type="button" class="pill-btn" data-client="antigravity">Antigravity</button>
+          </div>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="cfg-mode">Server Mode</label>
+              <select id="cfg-mode" class="select">
+                <option value="live">Live Meta Marketing API</option>
+                <option value="demo">Demo Mode (No Token Required)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="cfg-account">Default Ad Account ID</label>
+              <input type="text" id="cfg-account" class="input" value="act_100200300400" />
+            </div>
+            <div class="field" style="grid-column: 1 / -1;">
+              <label for="cfg-path">Local Clone Path</label>
+              <input type="text" id="cfg-path" class="input mono" value="/path/to/meta-ads-mcp/dist/index.js" />
+            </div>
+          </div>
+
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+            <span class="badge mono" id="cfg-file-hint">~/Library/Application Support/Claude/claude_desktop_config.json</span>
+            <button type="button" id="copy-config-btn" class="btn btn-sm btn-primary">Copy Config</button>
+          </div>
+          <pre class="code-box" id="agent-config-code"></pre>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Install &amp; Ready-to-Use Agent Prompts</h2>
+            <span class="badge mono">60s setup</span>
+          </div>
+
+          <p style="margin:0 0 10px; color:var(--ink-2); font-size:13px;">1. Clone and build once:</p>
+          <pre class="code-box" style="margin-bottom:16px;">git clone https://github.com/1nc0gn30/meta-ads-mcp.git
+cd meta-ads-mcp &amp;&amp; npm install &amp;&amp; npm run build</pre>
+
+          <p style="margin:0 0 10px; color:var(--ink-2); font-size:13px;">2. Paste into your AI agent after connecting:</p>
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <div class="finding-card info">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <strong class="mono" style="font-size:12px;">Account Audit Prompt</strong>
+                <button type="button" class="btn btn-sm" data-copy-prompt="Run meta_audit_account_performance for the last 30 days and give me a prioritized table of budget cuts, fatigued creatives, and winners to scale.">Copy</button>
+              </div>
+              <p style="margin:0; font-size:13px; color:var(--ink-2);">"Run meta_audit_account_performance for the last 30 days and give me a prioritized table of budget cuts, fatigued creatives, and winners to scale."</p>
+            </div>
+            <div class="finding-card">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <strong class="mono" style="font-size:12px;">Safe Dry-Run Launch Prompt</strong>
+                <button type="button" class="btn btn-sm" data-copy-prompt="Use meta_search_targeting and meta_estimate_reach for US SaaS founders, then call meta_create_campaign with dry_run=true and a $50/day budget so I can review before publishing.">Copy</button>
+              </div>
+              <p style="margin:0; font-size:13px; color:var(--ink-2);">"Use meta_search_targeting and meta_estimate_reach for US SaaS founders, then call meta_create_campaign with dry_run=true and a $50/day budget so I can review before publishing."</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section (matches Schema.org FAQPage) -->
+    <section class="faq-grid" aria-label="Frequently Asked Questions">
+      <article class="faq-item">
+        <h3>Spend Safety &amp; Dry-Run</h3>
+        <p>Every campaign, ad set, and ad creation tool defaults to <code class="mono">PAUSED</code>, and every write tool supports <code class="mono">dry_run=true</code> to validate payloads without spending a dollar.</p>
+      </article>
+      <article class="faq-item">
+        <h3>100% Client-Side &amp; Local Privacy</h3>
+        <p>Live tokens entered in this workbench stay in browser memory and call <code class="mono">graph.facebook.com</code> directly. The stdio MCP server runs locally on your machine with zero telemetry.</p>
+      </article>
+      <article class="faq-item">
+        <h3>Open-Source &amp; Free Forever</h3>
+        <p>MIT-licensed with all 24 tools unlocked by default — no paywalls, no API proxies, and full support for Claude Desktop, Cursor, Windsurf, Claude Code, and Antigravity.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        Engineered by <strong>Neal Frazier Tech</strong> (<a href="https://github.com/1nc0gn30/meta-ads-mcp" target="_blank" rel="noopener noreferrer">@1nc0gn30</a>) &bull; <a href="https://nullai.tech" target="_blank" rel="noopener noreferrer">NullAI Platform</a>
+      </div>
+      <div class="footer-links">
+        <a href="https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X" target="_blank" rel="noopener noreferrer">☕ Buy Us a Coffee</a>
+        <button type="button" id="copy-sol-btn" class="btn btn-sm mono" title="Copy Solana Tip Address">SOL Tip: GG2e...dXoK</button>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
