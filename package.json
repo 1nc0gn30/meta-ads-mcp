@@ -1,0 +1,54 @@
+{
+  "name": "meta-ads-mcp",
+  "version": "1.0.0",
+  "description": "Production-ready Model Context Protocol (MCP) server for the Meta Marketing API (Facebook & Instagram Ads) — campaigns, ad sets, targeting, creatives, insights, audiences, and automated account audits.",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "meta-ads-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc && chmod +x dist/index.js",
+    "dev": "tsc --watch",
+    "start": "node dist/index.js",
+    "test": "npm run build && node --test dist/tests/*.test.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "meta-ads",
+    "facebook-ads",
+    "instagram-ads",
+    "meta-marketing-api",
+    "ai-agents",
+    "claude",
+    "advertising"
+  ],
+  "author": "Neal Frazier Tech (@1nc0gn30)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/1nc0gn30/meta-ads-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/1nc0gn30/meta-ads-mcp/issues"
+  },
+  "homepage": "https://github.com/1nc0gn30/meta-ads-mcp#readme",
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "^5.8.3"
+  }
+}
